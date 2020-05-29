@@ -3,6 +3,9 @@
 
 This page details what you need to set up in Linux and Windows so that you can build Gravity for C++ and Java.
 
+## Note on current and future build plans ##
+We are in the process of moving to cmake for all our builds, but currently only the Windows cmake build has been fully tested.  The cmake process is described in the Windows section below, but we still use the autoconf approach as the official build process on Linux.  Soon we will fully convert builds on all platforms to be cmake only.
+
 ## Linux ##
 
 The Linux setup is fairly straightforward.  You just need to install:
@@ -93,143 +96,58 @@ You must also download and build the following:
 
    Each of these can be installed via pip or (probably) by your package management system (e.g. sudo apt-get install python-setuptools python-packaging python-pyparsing python-six).
 
-## Windows 32/64 bit build ##
-The tools below are required to build the 32/64  bit Gravity libraries.  Install them in the order listed.
+## Windows 64 bit build ##
+The tools below are required to build the 64 bit Gravity libraries.
 
-* .NET Framework 4
-    http://www.microsoft.com/en-us/download/details.aspx?id=17851
-
-* Windows 7.1 SDK
-    http://www.microsoft.com/en-us/download/details.aspx?id=8279
-
-* Choose a Visual Studio version
-    * VS 2010
-        * Visual C++ 2010 Express.  Run windows update and install the recommended updates after this installation.
-            * http://go.microsoft.com/?linkid=9709949
-        * Visual C++ 2010 Express SP1
-            * http://www.microsoft.com/en-us/download/details.aspx?id=23691
-        * Visual C++ 2010 SP1 Compiler Update For Windows SDK 7.1
-            * http://go.microsoft.com/fwlink/?LinkId=212355
-    * VS 2012
-        * Visual Studio 2012 Express for Windows Desktop.  Run windows update and install the recommended updates after this installation.
-            * http://go.microsoft.com/?linkid=9816758
-
-* Google Protocol Buffers
-    * Download version 2.6.1 source and extract to local folder (e.g. C:\protobuf-2.6.1)
-        * http://code.google.com/p/protobuf/downloads/detail?name=protobuf-2.6.1.tar.bz2&can=2&q=
-    * Build libprotobuf libs (''note that switching between VS2010 & VS2012 builds will require repeating this step'')
-      * Open project file is vsprojects directory (e.g. C:\protobuf-2.6.1\vsprojects\protobuf.sln) in Visual Studio 2012 Express
-      * Click ‘OK’ when prompted to upgrade to VS2012.
-      * If building for Visual Studio 2012
-        * Right-click on the libprotobuf project in the “Solution Explorer” and select “Properties”.
-        * Select Configuration Properties->General and set (if not already set) the platform toolset to “Visual Studio 2012” for both the Debug and Release configurations.
-      * If building for Visual Studio 2010
-        * Right-click on the libprotobuf project in the “Solution Explorer” and select “Properties”.
-        * Select Configuration Properties->General and change the platform toolset to “Windows7.1SDK” for both the Debug and Release configurations.
-      * If building 64-bit version
-        * Open Configuration Manager
-        * Select <New…> from Active Solution platform pull-down selector
-        * For Type, select “x64”.
-        * Copy Settings from “Win32”.
-        * Select “Create new project platform” checkbox.
-        * Click OK button
-      * Select the desired build platform (Win32 or x64)
-      * Build the Release configuration
-      * If debug builds of Gravity are required, you also need to build the Debug configuration as follows:
-        * Select the Debug configuration
-        * Right-click on the libprotobuf project in the “Solution Explorer” and select “Properties”.
-        * Select Configuration Properties->General and change “Target Name” from “$(ProjectName)” to “$(ProjectName)_d”
-        * Build the Debug configuration
- 
-* Download protoc.exe (version 2.6.1) and place in protobuf folder (e.g. C:\protobuf-2.6.1)
-      http://code.google.com/p/protobuf/downloads/detail?name=protoc-2.6.1-win32.zip&can=2&q=
-
-  Add the protoc.exe location to your path.
-  Set the environment variable **PROTOBUF_HOME** to Protobuf root (e.g. C:\protobuf-2.6.1)
-
-* Java Development Kit (JDK) (32-bit or 64-bit depending on build requirements)
-    http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
-
-  Download the most recent Java 7 JDK.
-
-  After you download and install the package, you'll need to add the JDK's bin directory (e.g. C:\Program Files (x86)\Java\jdk1.7.0_xx\bin) to your path.
-
-  Set/Modify the following environment variables:
-
-  **JAVA_HOME** to JDK root (e.g. C:\Program Files (x86)\Java\jdk1.7.0_xx)
-  Add %JAVA_HOME%\bin to system path
-
-* swigwin
-    http://www.swig.org/download.html
-
-    Add the main swigwin directory (e.g. C:\swigwin-3.0.4) to your path 
-
-* Windows Flex & Bison
-    http://sourceforge.net/projects/winflexbison/
-
-    Extract these files and add the installation directory (e.g. c:\win_flex_bison) to your path 
-
-    Set the environment variable **LEX_CMD** to win_flex.exe 
-    
-    Set the environment variable **YACC_CMD** to win_bison.exe 
-
-* Boost
-    http://www.boost.org/
-
-    Download the latest version of the Boost C++ library 
-
-    Set the environment variable **BOOST_HOME** to the Boost root (e.g. C:\boost_1_57_0)
-
-* Maven
-    http://maven.apache.org/download.cgi
-
-    Add the Maven bin directory to your path
-
-* Guava
-    http://search.maven.org/remotecontent?filepath=com/google/guava/guava/13.0.1/guava-13.0.1.jar
-
-    Set GUAVAJAR_DIR environment variable to full path (including filename) of this file.
-
-* ZeroMQ
-  * 32-bit: http://miru.hk/archive/ZeroMQ-3.2.3~miru2.3-x86.exe
-  * 64-bit: http://miru.hk/archive/ZeroMQ-3.2.3~miru2.3-x64.exe
-  Download and run the installer for the appropriate version of ZeroMQ (Get both if intending both 32-bit & 64-bit Gravity builds)
-
-  Set the environment variable **ZMQ_HOME** to ZeroMQ root (e.g. C:\Program Files (x86)\ZeroMQ 3.2.3). ''Note that you’ll need to change this to toggle between the 32-bit and 64-bit versions''.
-
-* PThreads
-
-  Download (and extract to a local folder) the PThreads libraries from ftp://sourceware.org/pub/pthreads-win32/pthreads-w32-2-9-1-release.zip
-
-  Set environment variable **PTHREADS_HOME** to PThreads pre built root (e.g. C:\pthreads-w32-2-9-1-release\Pre-built.2\)
+* Java JDK if not skipping the Java wrapper
+    https://www.oracle.com/java/technologies/javase-downloads.html
+* Python >= 2.7.9 plus pip if not skipping the python wrapper
 
 
 ### Building Gravity ###
 * Clone from the git repository (or otherwise acquire) the Gravity source tree
-* Set the environment variable **GRAVITY_HOME** to Gravity root directory (e.g. C:\gravity)
-* Update environmental variables as required for the desired build configuration
-  * Specifically, if changing between 32-bit and 64-bit builds, the following environment variables will need to be set appropriately:
-    * ZMQ_HOME
-    * JAVA_HOME
-* Configure Dependencies
-  * Open a command prompt (as Administrator)
-  * Navigate to the GRAVITY_HOME directory
-  * Run the configDeps batch file
-    * This is will prompt you to specify the build configuration (VS2010/VS2012, 32-bit/64-bit)
-    * Enter the number for the desired configuration
-    * This will create a dependency directory for use in later stages of the build
-* Open Gravity solution file in GRAVITY_HOME\build\msvs\Gravity.sln in Visual Studio 2012 Express
-* Select the desired build configuration (Release2010, Release2012, Debug2010, Debug2012) and platform  (x86, x64)
-* Build the solution
-
-The Gravity distribution will be located in %GRAVITY_HOME%\<Platform>\<Configuration> and will include bin, lib, deps, and include directories.
-
-Add the bin and deps directories to your system path.
-
-## Windows Notes ##
-* Visual Studio 2012 is required to open the .sln files to make any changes to the solutions.  This can be installed alongside the 7.1 SDK
-* If you also have VS2010 installed and you update to service pack 1 your 64bit compilers will un-install.  
-  See this article from Microsoft on this issue: http://support.microsoft.com/?kbid=2519277
+* Install CMake 3.17 or higher
+    https://cmake.org/download/
+* Run CMake
+  * Open a command prompt
+  * set http_proxy and https_proxy as necessary to access external sites
+  * cd to the gravity repository
+  * mkdir build && cd build
+  * Optional CMake settings
+    * -DJAVA_HOME=<JDK directory> can be set to specify which JDK to use
+    * -DSKIP_JAVA=ON to skip building with Java
+    * -DSKIP_PYTHON=ON to skip building with Python
+    * -DBUILD_EXAMPLES=[ON | OFF] to build the examples, defaults to ON
+    * -DProtobuf_SRC_ROOT_FOLDER=\<path to your local protobuf source\> to use a local protobuf build.  Note: the version of Visual Studio you build Gravity with must match the version protobufs is built with.  If not specified protobuf will be downloaded externally and built.  If you would like to use a protobuf version before their CMake build use this option
+    * -DProtobuf_USE_STATIC_LIBS=ON if setting Protobuf_SRC_ROOT_FOLDER this value must be set to ON as well as the protobuf build must be a static library (which is the default in the vsprojects folder)
+    * -DZMQ_HOME=\<base path to your ZeroMQ binary package\>, you can also set the environment variable ZMQ_HOME.  If not specified zeromq will be downloaded externally and built.  If you would like to use a ZeroMQ version before their CMake build use this option
+    * -DGRAVITY_USE_EXTERNAL_PROTOBUF=[ON | OFF] to always use an externally downloaded and built protobuf build regardless of any other settings
+    * -DGRAVITY_USE_EXTERNAL_ZEROMQ=[ON | OFF] to always use an externally downloaded and built ZeroMQ build regardless of any other settings
+    * If you would like to change the download URL of any packages for example, if using protobuf or ZeroMQ external builds and you would like to change the version, edit cmake/GravityExternalUrls.cmake.  See the notes about version requirements in that file.
+  * For Building With Visual Studio 2017
+    * cmake -DCMAKE_INSTALL_PREFIX=../install -G"Visual Studio 15 2017 Win64" [ Any options listed above ] ..       (Note: the .. is required)
+  * For Building With Visual Studio 2017 with the 2013 toolset
+    * cmake -DCMAKE_INSTALL_PREFIX=../install -G"Visual Studio 15 2017 Win64" -T v120 [ Any options listed above ] ..
+  * cmake --build . --config [debug | release]
+  
+  * To work in the generated gravity.sln open gravity_external-prefix/src/gravity_external-build/gravity.sln
+  * Add the binary directories to your path
+    * set GRAVITY_HOME=\<gravity source dir\>/install
+    * set Path=%Path%;%GRAVITY_HOME%\bin;%GRAVITY_HOME%\deps\libzmq\bin;%GRAVITY_HOME%\deps\protobuf\bin;%GRAVITY_HOME%\deps\pthreads-w32\bin
+    * If you used an local ZeroMQ add its bin directory to your path.  If you used a local dynamically linked protobufs, add the dll directory to your path.
+  
+  * If you used a local protobuf build and built with python:
+    * cd \<protobuf source dir\>/python
+    * python.exe setup.py build
+    * To run 11-PythonPubSub example, add the following to your PYTHONPATH:
+        * \<protobuf source dir\>/python/build/lib
+        * \<gravity source dir\>/install/lib
+        * \<gravity source dir\>/test/examples/protobuf
+    * cd test/examples/11-PythonPubSub
+    * start ServiceDirectory.exe
+    * python.exe pypub.py
+        
+    
 
 ## Using Gravity in MATLAB ##
 
@@ -309,13 +227,13 @@ Create or edit "javaclasspath.txt" inside the C:\Users\<USER>\AppData\Roaming\Ma
     <GRAVITY_HOME>\lib\gravity.jar
     <GRAVITY_HOME>\lib\MATLAB\guava-13.0.1.jar
     <GRAVITY_HOME>\lib\MATLAB\MATLABGravitySubscriber.jar
-    <GRAVITY_HOME>\deps\protobuf-java.jar
+    <GRAVITY_HOME>\deps\protobuf\bin\protobuf-java.jar
 
 #### Configure MATLAB's library path ####
 Edit the "librarypath.txt" file located in C:\Program Files\MATLAB\<MATLAB_VERSION>\toolbox\local directory. Add the following lines:
 
     <GRAVITY_HOME>/bin
-    <GRAVITY_HOME>/deps
+    <GRAVITY_HOME>/deps/protobuf/bin
 
 #### Configure system path ####
 If you haven't done so already, add the bin and deps directories to your system path.
