@@ -224,10 +224,10 @@ Then, to refresh the system libs:
 #### Configure MATLAB's static java class path to include Gravity ####
 Create or edit "javaclasspath.txt" inside the C:\Users\<USER>\AppData\Roaming\MathWorks\MATLAB\<MATLAB_VERSION> directory. Add the following lines: 
 
-    <GRAVITY_HOME>\lib\gravity.jar
-    <GRAVITY_HOME>\lib\MATLAB\guava-13.0.1.jar
-    <GRAVITY_HOME>\lib\MATLAB\MATLABGravitySubscriber.jar
-    <GRAVITY_HOME>\deps\protobuf\bin\protobuf-java.jar
+    <GRAVITY_HOME>\install\lib\gravity.jar
+    <GRAVITY_HOME>\install\lib\MATLAB\guava-13.0.1.jar
+    <GRAVITY_HOME>\install\lib\MATLAB\MATLABGravitySubscriber.jar
+    <GRAVITY_HOME>\deps\protobuf\lib\protobuf-java.jar
 
 #### Configure MATLAB's library path ####
 Edit the "librarypath.txt" file located in C:\Program Files\MATLAB\<MATLAB_VERSION>\toolbox\local directory. Add the following lines:
