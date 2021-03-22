@@ -123,6 +123,7 @@ The tools below are required to build the 64 bit Gravity libraries.
     * -DZMQ_HOME=\<base path to your ZeroMQ binary package\>, you can also set the environment variable ZMQ_HOME.  If not specified zeromq will be downloaded externally and built.  If you would like to use a ZeroMQ version before their CMake build use this option
     * -DGRAVITY_USE_EXTERNAL_PROTOBUF=[ON | OFF] to always use an externally downloaded and built protobuf build regardless of any other settings
     * -DGRAVITY_USE_EXTERNAL_ZEROMQ=[ON | OFF] to always use an externally downloaded and built ZeroMQ build regardless of any other settings
+    * -DCMAKE_INSTALL_PREFIX=\<installation path\> this is where the build will place the gravity and third party build artifacts.  The build will create bin, lib, etc. directories in the specified installation directory.
     * If you would like to change the download URL of any packages for example, if using protobuf or ZeroMQ external builds and you would like to change the version, edit cmake/GravityExternalUrls.cmake.  See the notes about version requirements in that file.
   * For Building With Visual Studio 2017
     * cmake -DCMAKE_INSTALL_PREFIX=../install -G"Visual Studio 15 2017 Win64" [ Any options listed above ] ..       (Note: the .. is required)
