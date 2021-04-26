@@ -148,7 +148,15 @@ The tools below are required to build the 64 bit Gravity libraries.
     * start ServiceDirectory.exe
     * python.exe pypub.py
         
-    
+#### Note on using Python 3.8+ on Windows with Gravity ####
+
+An additional layer of security was added in Python 3.8 that changes the way library dependencies are managed on Windows (more info here: https://docs.python.org/3.8/whatsnew/3.8.html#bpo-36085-whatsnew).  Basically instead of updating the PATH env variable, you need to use os.add_dll_directory to add the needed paths, e.g.:
+```
+os.add_dll_directory("C:\\GravityV2\\Test\\Installs\\bin")
+os.add_dll_directory("C:\\GravityV2\\Test\\Installs\\deps\\libzmq\\bin")
+os.add_dll_directory("C:\\GravityV2\\Test\\Installs\\deps\\pthreads-w32\\bin")
+```
+
 
 ## Using Gravity in MATLAB ##
 
