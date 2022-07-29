@@ -6,6 +6,8 @@ This page details what you need to set up in Linux and Windows so that you can b
 ## Note on current and future build plans ##
 We are in the process of moving to cmake for all our builds, but currently only the Windows cmake build has been fully tested.  The cmake process is described in the Windows section below, but we still use the autoconf approach as the official build process on Linux.  Soon we will fully convert builds on all platforms to be cmake only.
 
+If interested however the Linux cmake instructions are provided below as well.
+
 ## Linux ##
 
 The Linux setup is fairly straightforward.  You just need to install:
@@ -95,6 +97,24 @@ You must also download and build the following:
     * six        (https://pypi.org/project/six/)
 
    Each of these can be installed via pip or (probably) by your package management system (e.g. sudo apt-get install python-setuptools python-packaging python-pyparsing python-six).
+
+# Linux cmake instructions #
+
+This was tested on a fresh Ubuntu 18 VM, after just installing cmake 3.22 from cmake.org.  The '$' represents a command prompt.
+
+* $ export PATH=$PATH:~/cmake-3.22.2-linux-x86_64/bin/
+* $ sudo apt-get install default-jdk python python-dev python-setuptools bison flex swig 
+* $ cd ~/git/gravity/
+* $ mkdir build && cd build
+* $ export JAVA_HOME=<<JDK_DIR>>/bin
+* $ cmake -DSKIP_PYTHON=OFF -DSKIP_JAVA=OFF -DCMAKE_INSTALL_PREFIX=\`pwd\`/install ..
+* $ cmake --build . --config release
+* $ export PATH=$PATH:~/git/gravity/build/install/bin/
+* $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/lib
+* $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/deps/libzmq/lib
+* $ export PATH=$PATH:~/git/gravity/build/install/lib
+* $ ~/git/gravity/build/install/bin/ServiceDirectory &
+
 
 ## Windows 64 bit build ##
 The tools below are required to build the 64 bit Gravity libraries.
