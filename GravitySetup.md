@@ -103,7 +103,7 @@ You must also download and build the following:
 This was tested on a fresh Ubuntu 18 VM, after just installing cmake 3.22 from cmake.org.  The '$' represents a command prompt.
 
 * $ export PATH=$PATH:~/cmake-3.22.2-linux-x86_64/bin/
-* $ sudo apt-get install default-jdk python python-dev python-setuptools bison flex swig 
+* $ sudo apt-get install default-jdk python python-dev python-setuptools bison flex swig build-essential
 * $ cd ~/git/gravity/
 * $ mkdir build && cd build
 * $ export JAVA_HOME=<<JDK_DIR>>/bin
