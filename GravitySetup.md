@@ -145,10 +145,10 @@ The tools below are required to build the 64 bit Gravity libraries.
     * -DGRAVITY_USE_EXTERNAL_ZEROMQ=[ON | OFF] to always use an externally downloaded and built ZeroMQ build regardless of any other settings
     * -DCMAKE_INSTALL_PREFIX="\<installation path\>" this is where the build will place the gravity and third party build artifacts.  The build will create bin, lib, etc. directories in the specified installation directory.  Note that the quotes are needed by some shells to ensure that the path remains intact.
     * If you would like to change the download URL of any packages for example, if using protobuf or ZeroMQ external builds and you would like to change the version, edit cmake/GravityExternalUrls.cmake.  See the notes about version requirements in that file.
+  * For Building With Visual Studio 2022
+    * cmake -DCMAKE_INSTALL_PREFIX="../install" -G"Visual Studio 17 2022" -A x64 [ Any options listed above ] ..       (Note: the .. is required)
   * For Building With Visual Studio 2017
     * cmake -DCMAKE_INSTALL_PREFIX="../install" -G"Visual Studio 15 2017 Win64" [ Any options listed above ] ..       (Note: the .. is required)
-  * For Building With Visual Studio 2017 with the 2013 toolset
-    * cmake -DCMAKE_INSTALL_PREFIX="../install" -G"Visual Studio 15 2017 Win64" -T v120 [ Any options listed above ] ..
   * cmake --build . --config [debug | release]
   
   * To work in the generated gravity.sln open gravity_external-prefix/src/gravity_external-build/gravity.sln
