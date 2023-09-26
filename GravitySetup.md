@@ -266,7 +266,7 @@ Add the five paths specified above to your system path.
 #### Test Gravity ####
 See the MATLAB examples distributed with Gravity for a more complete test, but a simple test to ensure the setup is complete would be to attempt to create a Gravity Node within MATLAB:
 
-    >> path(path, '<GRAVITY_HOME>/include/MATLAB')   % replace GRAVITY_HOME to point to your Gravity installation
+    >> path(path, '<GRAVITY_HOME>/include/MATLAB')   % replace <GRAVITY_HOME> to point to your Gravity installation
     >> gravityNode = GravityNode('TEST');
 
 To register and publish a message (after creating a GravityNode):
