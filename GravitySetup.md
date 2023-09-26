@@ -269,4 +269,15 @@ See the MATLAB examples distributed with Gravity for a more complete test, but a
     >> path(path, '<GRAVITY_HOME>/include/MATLAB')   % replace GRAVITY_HOME to point to your Gravity installation
     >> gravityNode = GravityNode('TEST');
 
+To register and publish a message (after creating a GravityNode):
+
+    >> gravityNode.registerDataProduct('DPID', com.aphysci.gravity.swig.GravityTransportType.TCP);
+    >> gdp = GravityDataProduct('DPID');
+    >> gravityNode.publish(gdp);
+
+To subscribe to a message (after creating a GravityNode):
+
+   >> sub = gravityNode.subscribe('DPID');
+   >> receivedDataProductList = sub.getAllDataProducts();
+
 If this executes successfully you are ready to run the more complete tests.
