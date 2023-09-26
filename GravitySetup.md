@@ -280,4 +280,4 @@ To subscribe to a message (after creating a GravityNode):
     >> sub = gravityNode.subscribe('DPID');
     >> receivedDataProductList = sub.getAllDataProducts();
 
-If this executes successfully you are ready to run the more complete tests.
+Note that the publish/subscribe parts of the above testing require a running ServiceDirectory. If this all executes successfully you are ready to run the more complete tests.
