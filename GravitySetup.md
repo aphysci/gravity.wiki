@@ -184,53 +184,42 @@ os.add_dll_directory("C:\\GravityV2\\Test\\Installs\\deps\\pthreads-w32\\bin")
 
 #### MATLAB's Java version ####
 
-The Gravity distribution is current built with Java 6. Recent versions of MATLAB ship with Java 6 and as such should be compatible. If you build Gravity with a later version of Java (e.g. Java 7) you will need to configure MATLAB to use that same version. This could potentially cause stability issues with MATLAB so proceed with caution. In order to configure MATLAB's java, set a MATLAB_JAVA environment variable to point to your jre directory. For example (on linux):
-
-    export MATLAB_JAVA=/usr/lib/jvm/java-7-oracle/jre
-
-Your path may differ.
+Recent versions of MATLAB ship with Java JDK 1.8. Gravity should be built with a compatible Java version. If you must build Gravity with an incompatible version of Java you will need to configure MATLAB to use that same version. This has the potentially to cause stability issues with MATLAB so proceed with caution. In order to configure MATLAB's java, set a MATLAB_JAVA environment variable to point to your jre directory. 
 
 #### Configure MATLAB's static java class path to include Gravity ####
 
-Follow the MATLAB instructions for your specific version of MATLAB. A couple examples follow:
+Gravity has been tested to work with recent versions of MATLAB (2020a - 2023a). MATLAB version as old as 2010b have been successfully tested but may require slightly different configurations than specified here.
 
-##### MATLAB R2010b #####
-Edit the classpath.txt file in <MATLAB_INSTALL_DIR>/toolbox/local where <MATLAB_INSTALL_DIR> is the location of the MATLAB installation (e.g. /usr/local/MATLAB/R2010b on linux). Add the following lines to the end of the file:
+##### Configure MATLAB's Java classpath #####
 
-    <GRAVITY_HOME>/lib/gravity.jar
-    <GRAVITY_HOME>/deps/protobuf-java.jar
-    <GRAVITY_HOME>/lib/MATLAB/guava-13.0.1.jar
-    <GRAVITY_HOME>/lib/MATLAB/MATLABGravitySubscriber.jar
-
-where <GRAVITY_HOME> is whereever you installed your Gravity distribution.
-
-##### MATLAB R2012b #####
-For R2012b, you need to add the following lines to <HOME>/.matlab/R2012b/javaclasspath.txt (where <HOME> is your user's home directory):
+With MATLAB R2023a, for example, add the following lines to <HOME>/.matlab/R2023a/javaclasspath.txt (where <HOME> is your user's home directory):
 
     <GRAVITY_HOME>/lib/gravity.jar
-    <GRAVITY_HOME>/deps/protobuf-java.jar
     <GRAVITY_HOME>/lib/MATLAB/guava-13.0.1.jar
     <GRAVITY_HOME>/lib/MATLAB/MATLABGravitySubscriber.jar
+    <GRAVITY_HOME>/lib/MATLAB/MATLABGravityNode.jar
+    <GRAVITY_HOME>/deps/protobuf/lib/protobuf-java.jar
 
-where <GRAVITY_HOME> is whereever you installed your Gravity distribution.
+where <GRAVITY_HOME> is wherever you installed your Gravity distribution.
 
 #### Configure MATLAB's library path ####
-
-Follow the MATLAB instructions for your specific version of MATLAB. For example:
 
 Add the following line to the <MATLAB_HOME>/toolbox/local/librarypath.txt (where <MATLAB_HOME> is the MATLAB installation directory):
 
     <GRAVITY_HOME>/lib
     <GRAVITY_HOME>/deps
 
-where <GRAVITY_HOME> is whereever you installed your Gravity distribution.  Depending on where the protobuf and zmq compiled libraries are installed, you may also need to add /usr/local/lib here.  
+    <GRAVITY_HOME>/bin
+    <GRAVITY_HOME>/deps/libzmq/bin
+    <GRAVITY_HOME>/deps/protobuf/bin
+    <GRAVITY_HOME>/deps/pthreads-w32/bin
+    <GRAVITY_HOME>/deps/spdlog/bin
 
-This is the mechanism for at least R2010b through R2012b
+where <GRAVITY_HOME> is wherever you installed your Gravity distribution.
 
-#### Configure MATLAB to use the system gcc libs ####
+#### For some versions of MATLAB, it may be necessary to configure MATLAB to use the system gcc libs ####
 
 MATLAB ships with its own set of runtime GCC libraries. For compatibility with Gravity we'll want MATLAB to use the system libraries consistent with Gravity. In order to do this, we just need to move the MATLAB libs so that MATLAB will use the system libs. For example:
-
 
     > cd /usr/local/MATLAB/R2010b/sys/os/glnxa64
     > sudo mkdir old
@@ -240,8 +229,11 @@ MATLAB ships with its own set of runtime GCC libraries. For compatibility with G
 Create this file (you'll need root privileges): /etc/ld.so.conf.d/gravity.conf
 Edit that file to include lines for the path to the Gravity lib and deps directory:
 
-    <GRAVITY_HOME>/lib
-    <GRAVITY_HOME>/deps
+    <GRAVITY_HOME>/bin
+    <GRAVITY_HOME>/deps/libzmq/bin
+    <GRAVITY_HOME>/deps/protobuf/bin
+    <GRAVITY_HOME>/deps/pthreads-w32/bin
+    <GRAVITY_HOME>/deps/spdlog/bin
 
 Then, to refresh the system libs:
 
@@ -252,20 +244,24 @@ Then, to refresh the system libs:
 
 #### Configure MATLAB's static java class path to include Gravity ####
 Create or edit "javaclasspath.txt" inside the C:\Users\<USER>\AppData\Roaming\MathWorks\MATLAB\<MATLAB_VERSION> directory. Add the following lines: 
-
-    <GRAVITY_HOME>\install\lib\gravity.jar
-    <GRAVITY_HOME>\install\lib\MATLAB\guava-13.0.1.jar
-    <GRAVITY_HOME>\install\lib\MATLAB\MATLABGravitySubscriber.jar
-    <GRAVITY_HOME>\install\deps\protobuf\lib\protobuf-java.jar
+   
+    <GRAVITY_HOME>\lib\gravity.jar
+    <GRAVITY_HOME>\deps\protobuf\lib\protobuf-java.jar
+    <GRAVITY_HOME>\lib\MATLAB\guava-13.0.1.jar
+    <GRAVITY_HOME>\lib\MATLAB\MATLABGravitySubscriber.jar
+    <GRAVITY_HOME>\lib\MATLAB\MATLABGravityNode.jar
 
 #### Configure MATLAB's library path ####
 Edit the "librarypath.txt" file located in C:\Program Files\MATLAB\<MATLAB_VERSION>\toolbox\local directory. Add the following lines:
 
-    <GRAVITY_HOME>/install/bin
-    <GRAVITY_HOME>/install/deps/protobuf/bin
+    <GRAVITY_HOME>\bin
+    <GRAVITY_HOME>\deps\libzmq\bin
+    <GRAVITY_HOME>\deps\protobuf\bin
+    <GRAVITY_HOME>\deps\pthreads-w32\bin
+    <GRAVITY_HOME>\deps\spdlog\bin
 
 #### Configure system path ####
-If you haven't done so already, add the bin and deps directories to your system path.
+Add the five paths specified above to your system path.
 
 #### Test Gravity ####
 See the MATLAB examples distributed with Gravity for a more complete test, but a simple test to ensure the setup is complete would be to attempt to create a Gravity Node within MATLAB:
