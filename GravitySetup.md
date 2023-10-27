@@ -112,6 +112,7 @@ This was tested on a fresh Ubuntu 18 VM, after just installing cmake 3.22 from c
 * $ export PATH=$PATH:~/git/gravity/build/install/bin/
 * $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/lib
 * $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/deps/libzmq/lib
+* $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/deps/spdlog/lib
 * $ export PATH=$PATH:~/git/gravity/build/install/lib
 * $ ~/git/gravity/build/install/bin/ServiceDirectory &
 
