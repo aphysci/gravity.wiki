@@ -24,9 +24,10 @@ Installing Java may be a little more involved.  You can skip building Java with 
 You can download an installer here: http://www.oracle.com/technetwork/java/javase/downloads/index.html.  The complete installation depends on your system.  Some info on installing on Ubuntu can be found here: http://askubuntu.com/questions/67909/how-do-i-install-oracle-jdk-6 or here: http://www.wikihow.com/Install-Oracle-Java-JDK-on-Ubuntu-Linux.
 
 _Python Support_<BR>
-For Python support (currently only supported on Linux with Python 2.7), there are a couple of additional build dependencies (note that you can disable Python support with the --without-python option to the configure script):
+For Python support, there are a couple of additional build dependencies (note that you can disable Python support with the --without-python option to the configure script):
 * python-dev
   * This can be installed with your package management system
+  * **Note: The Python version used here must match the runtime version of Python.**  This is true down to the subversion - e.g. Python 3.7 must be built against to run with a Python 3.7 runtime.  Python 3.6 may not work in this case.
 * python-protobuf   
   * This can be installed with your package management system or pip (e.g. sudo pip install protobuf)
 
@@ -73,6 +74,11 @@ You must also download and build the following:
     JAVAPROTOBUF_DIR=[HOME]/gravity/deps/protobuf-java.jar
     CPPFLAGS=-std=c++11
     GUAVAJAR_DIR=[HOME]/gravity/src/api/MATLAB/guava-13.0.1.jar
+
+    > NOTE: If building against Python3, additional arguments to the configure script are required - you must explicitly reference the Python3 build environment using the PYTHON, PYTHON_CONFIG and PYTHON_INCLUDE parameters.  
+    > 
+    > For example, you would add these parameters to the configure command above (updated to your machine's Python3 paths): <BR>
+    > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PYTHON=python3 PYTHON_CONFIG=/usr/local/lib/python3.8/dist-packages/config.py PYTHON_INCLUDE=-I/usr/include/python3.8
 
     make
 
