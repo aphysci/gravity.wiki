@@ -120,7 +120,7 @@ To run the tests:
   Depending on whether it was an 'external' build or not, either run:
 * $ ctest --verbose
 <BR>OR
-* $ ctest --test-dir gravity_external_examples_tests-prefix/src/gravity_external_examples_tests-build –verbose
+* $ ctest --test-dir gravity_external_examples_tests-prefix/src/gravity_external_examples_tests-build –-verbose
 
 
 
