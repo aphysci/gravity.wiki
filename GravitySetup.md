@@ -108,19 +108,20 @@ You must also download and build the following:
 
 This was tested on a fresh Ubuntu 18 VM, after just installing cmake 3.22 from cmake.org.  The '$' represents a command prompt.
 
-* $ export PATH=$PATH:~/cmake-3.22.2-linux-x86_64/bin/
 * $ sudo apt-get install default-jdk python python-dev python-setuptools bison flex swig build-essential
 * $ cd ~/git/gravity/
 * $ mkdir build && cd build
-* $ export JAVA_HOME=<<JDK_DIR>>/bin
 * $ cmake -DSKIP_PYTHON=OFF -DSKIP_JAVA=OFF -DCMAKE_INSTALL_PREFIX=\`pwd\`/install ..
-* $ cmake --build . --config release
-* $ export PATH=$PATH:~/git/gravity/build/install/bin/
-* $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/lib
-* $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/deps/libzmq/lib
-* $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/git/gravity/build/install/deps/spdlog/lib
-* $ export PATH=$PATH:~/git/gravity/build/install/lib
+* $ cmake --build . –-target install 
+* $ export LD_LIBRARY_PATH=~/git/gravity/build/install/lib:$LD_LIBRARY_PATH
 * $ ~/git/gravity/build/install/bin/ServiceDirectory &
+
+To run the tests:
+  Depending on whether it was an 'external' build or not, either run:
+* $ ctest --verbose
+<BR>OR
+* $ ctest --test-dir gravity_external_examples_tests-prefix/src/gravity_external_examples_tests-build –verbose
+
 
 
 ## Windows 64 bit build ##
