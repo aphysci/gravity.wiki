@@ -25,4 +25,7 @@ Each of the examples can be built and run (not currently supported in Windows). 
 * [Python Services](PythonServices) (To be completed)
 * [Relays](GravityRelays)
 * [Machine Learning Example](https://github.com/aphysci/gravity/blob/master/test/examples/14-AnomalyDetection/Readme.md)
+* [Rust Setup](RustSetup)
+* [Rust Services](RustBasicService)
+* [Rust Pub/Sub](RustPubSub)
 
