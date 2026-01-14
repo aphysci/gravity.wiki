@@ -6,6 +6,7 @@ This example doesn't really break any new ground, but it does demonstrate a coup
 
 Instead of a single subscription handle, we'll set up a few:
 
+```cpp
 	//Declare a class for receiving Published messages.  
 	class SimpleGravitySubscriber : public GravitySubscriber
 	{
@@ -35,10 +36,11 @@ Instead of a single subscription handle, we'll set up a few:
 	public:
 		virtual void subscriptionFilled(const std::vector< shared_ptr<GravityDataProduct> >& dataProducts);
 	};
-
+```
 
 There's not really much different going on here other than the fact that we have multiple subscriber classes.  Now we can create instances of these classes to handle our subscriptions:
 
+```cpp
 	//Declare an object of type SimpleGravityCounterSubscriber (this also initilizes the total count to 0).  
 	SimpleGravityCounterSubscriber counterSubscriber;
 	//Subscribe a SimpleGravityCounterSubscriber to the counter data product.  
@@ -52,10 +54,11 @@ There's not really much different going on here other than the fact that we have
 	SimpleGravitySubscriber	allSubscriber;
 	gn.subscribe("BasicCounterDataProduct", allSubscriber);
 	gn.subscribe("HelloWorldDataProduct", allSubscriber);
-
+```
 
 Here we can see that we're using the same subscriber class to handle multiple subscriptions, and that we subscribe multiple times to the same data product with different subscription handlers.  Now to define the handlers:
 
+```cpp
 	void SimpleGravityCounterSubscriber::subscriptionFilled(const std::vector< shared_ptr<GravityDataProduct> >& dataProducts)
 	{
 		for(std::vector< shared_ptr<GravityDataProduct> >::const_iterator i = dataProducts.begin();
@@ -68,7 +71,7 @@ Here we can see that we're using the same subscriber class to handle multiple su
 			//Process the message
 			countTotals = countTotals + counterDataPB.count();
 	
-			Log::warning("Subscriber 1: Sum of All Counts Received: %d", countTotals);
+			SpdLog::warn("Subscriber 1: Sum of All Counts Received: %d", countTotals);
 		}
 	}
 	
@@ -84,7 +87,7 @@ Here we can see that we're using the same subscriber class to handle multiple su
 			message[size] = 0; //Add NULL terminator
 	
 			//Output the message
-			Log::warning("Subscriber 2: Got message: %s", message);
+			SpdLog::warn("Subscriber 2: Got message: %s", message);
 			//Don't forget to free the memory we allocated.
 			delete message;
 		}
@@ -96,18 +99,18 @@ Here we can see that we're using the same subscriber class to handle multiple su
 				i != dataProducts.end(); i++)
 		{
 			//Process Message
-			Log::warning("Subscriber 3: Got a %s data product", (*i)->getDataProductID().c_str());
+			SpdLog::warn("Subscriber 3: Got a %s data product", (*i)->getDataProductID().c_str());
 	
 			//Take different actions based on the message type.
 			if((*i)->getDataProductID() == "BasicCounterDataProduct")
 			{
 				BasicCounterDataProductPB counterDataPB;
 				(*i)->populateMessage(counterDataPB);
-				Log::warning("Subscriber 3: Current Count: %d", counterDataPB.count());
+				SpdLog::warn("Subscriber 3: Current Count: %d", counterDataPB.count());
 			}
 		}
 	}
-
+```
 
 The first two handlers are pretty much cut and paste from the previous examples.  The last one, which is used to subscribe to multiple data products, has to check which kind of data product it's currently working with.  It does this by checking the data product id since that's all it knows at this point.  Once it knows what type of data it has received, it can instantiate the right kind of protobuf object, and populate it with the contents of the message.
 
